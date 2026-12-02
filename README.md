@@ -1,6 +1,134 @@
 # LLM Subtitles
 
-A powerful tool to automatically download, transcribe, and translate YouTube videos into bilingual subtitles using OpenAI's GPT models.
+Create, review, and optionally burn subtitles by working directly with Codex.
+Use a YouTube link or local media, together with scripts, existing subtitles,
+and reference documents.
+
+## Start here: use it directly in Codex
+
+You can use this project through a normal Codex conversation: provide your
+materials, review the subtitles, request corrections, and ask for a burned video
+when you are ready. You do not need to run the legacy GUI or write translation
+scripts yourself.
+
+### 1. Open the full repository in Codex
+
+Download or clone [this repository](https://github.com/xuzhe35/LLM-Subtitles),
+then open the resulting `LLM-Subtitles` folder as your project in Codex. Keep the
+whole checkout: the skill uses the repository's tools, services, and presets.
+Copying only `SKILL.md` is not a complete installation.
+
+If you want Codex to handle setup, open a local folder and ask:
+
+```text
+Clone https://github.com/xuzhe35/LLM-Subtitles into this folder.
+Set up its local subtitle workflow, check dependencies, and install the missing
+local components needed for subtitle work. Explain any model downloads.
+Use my Codex session for translation; do not call separately billed AI APIs.
+```
+
+After cloning, open the `LLM-Subtitles` checkout in Codex and start a conversation
+there. The repository includes the `youtube-subtitles` skill. Type
+`$youtube-subtitles` to invoke it; if it does not appear, restart Codex with the
+repository open. See the [official skill guide](https://developers.openai.com/codex/skills/)
+for skill discovery and configuration.
+
+The local tools need Python 3.10+ and FFmpeg/ffprobe. Burning also needs FFmpeg's
+libass/subtitles filter and suitable installed fonts. Local transcription may
+need a model download; Codex can check what is already available first.
+
+### 2. Provide your materials and ask for subtitles first
+
+Put your files in a folder such as `Subtitle Projects/My Project/`: an MP4 or
+MOV, its DOCX script or lyrics, existing SRT/VTT files, and any author notes in
+`references/`. Name the exact video and document you want used. A YouTube URL is
+optional when the local material is sufficient.
+
+Paste this into your Codex conversation and replace the names and languages:
+
+```text
+$youtube-subtitles
+Process "Subtitle Projects/My Project".
+Use "My Video.mp4" as the playback timeline and "My Script.docx" as the author reference.
+Create separate English and Simplified Chinese SRT files.
+Use all relevant existing evidence: captions, local audio, OCR results and quality
+reports, plus author notes and reference documents. Do not run new hard-subtitle OCR.
+Check the script against the actual recording; do not add passages absent from it.
+Provide an offline video-linked comparison page and an evidence/quality report.
+Do not burn subtitles into a video yet; I want to review them first.
+```
+
+For a YouTube project, you can instead send:
+
+```text
+$youtube-subtitles
+Process this video: [paste the YouTube URL].
+Translate into Simplified Chinese and deliver translated and bilingual SRTs,
+plus an evidence/quality report. Use the YouTube source timeline. Do not burn yet.
+```
+
+Specify another target language or a bilingual output if that is what you need.
+By default, a supplied local video uses that exact file's elapsed time; request a
+YouTube timeline explicitly when needed. A translated author script is reference
+wording, not necessarily a verbatim transcript of the spoken language.
+
+### 3. Review and refine in the same conversation
+
+Open the SRTs or the offline comparison page. The page lets you switch the
+subtitle language, compare text, and click a cue to seek the original local video
+without copying or re-encoding it. Its browser overlay is a reading preview;
+final burn appearance is checked with an encoded excerpt.
+
+Give corrections naturally, for example:
+
+```text
+Use "clinging" consistently in the English subtitles.
+Make the Chinese wording more natural, while preserving the source meaning.
+Keep all approved timestamps. Refresh the SRTs and comparison page before burning.
+```
+
+You can also name individual cue numbers, supply exact replacements, or explain
+preferred terminology. Say whether a request changes wording, timing, or only
+appearance so the approved parts stay intact.
+
+### 4. Request the final video when the subtitles are approved
+
+For separate language versions, send:
+
+```text
+The subtitles are approved. Burn them into two MP4s: one English-only and one
+Simplified-Chinese-only. Reuse the approved SRTs and the original video.
+Show one sentence or phrase at a time, with no more than two lines per screen.
+Leave generous space at the sides and bottom, and keep text clear of the audience's heads.
+Use the project's approved style. Check a short encoded preview, then finish both
+videos and verify the final output. Keep the editable SRTs as well.
+```
+
+Describe the viewing situation or attach a style reference when appearance
+matters. The repository's Chinese-English bilingual preset and the Panjia
+separate-language projection preset serve different layouts. To get one video
+with both languages together, request a **bilingual burn** instead. If you only
+want a sample, say **preview only**.
+
+Later, you can ask for a smaller font, a higher position, or a new animation in
+the same conversation. A style-only revision reuses the approved SRT. For a
+replacement video, Codex must verify the new file's timing before reusing the
+subtitles; the same song or a similar duration does not prove synchronization.
+
+### What to expect
+
+Deliveries include the requested SRT files and an evidence/quality report, with
+an offline comparison page when requested. MP4 embedding or burning is optional
+and happens when you ask for it. Original media, source documents, and timing
+evidence are preserved; generated previews can be cleaned up after verification.
+
+**Cost:** this workflow uses your Codex access for translation and local tools or
+models for media processing. No API key or separately billed AI API is required
+by default. The legacy GUI/API routes documented further down are separate and
+may incur API charges. Existing OCR can be reused; new hard-subtitle extraction
+is a separate, explicitly requested `$hard-subtitle-ocr` workflow.
+
+---
 
 ## 项目代码、工具与 Skill 导航
 
