@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": "user-approved-bilingual-2026-11-12",
+  "scope": "Chinese-English burned subtitles",
+  "reference_video": "Subtitle Projects/The Rise and Reckoning of Jensen Huang/final/The Rise and Reckoning of Jensen Huang.bilingual.burned.mp4",
+  "reference_video_sha256": "e6e1e0ca0044c989069aee861a5a201a7ce09c1054691ffe9555bf47d4628511",
+  "layout": {
+    "order": [
+      "zh-Hans",
+      "en"
+    ],
+    "alignment": "bottom-center",
+    "margin_v_ass": 14,
+    "margin_l_ass": 24,
+    "margin_r_ass": 24,
+    "preserve_reviewed_line_breaks": true,
+    "chinese_authoring_wrap_chars": 32,
+    "english_authoring_wrap_chars": 70
+  },
+  "fonts": {
+    "zh-Hans": {
+      "family": "PingFang SC",
+      "size_ass": 12,
+      "weight": "regular"
+    },
+    "en": {
+      "family": "Helvetica Neue",
+      "size_ass": 10.5,
+      "weight": "regular"
+    }
+  },
+  "text": {
+    "rgb": "#FFFFFF",
+    "outline_rgb": "#000000",
+    "outline_width_ass": 0.5
+  },
+  "background": {
+    "rgb": "#000000",
+    "opacity": 0.5,
+    "transparency": 0.5,
+    "padding_ass": 2,
+    "border_style": 4,
+    "scope": "one continuous rectangle around the entire bilingual cue"
+  },
+  "note": "Sizes are ASS logical units, not pixels. Approved at 1920x1080; libass scales with video resolution. Preserve wording, timestamps, playback speed, and original media. This preset does not authorize a new full-video encode."
+}

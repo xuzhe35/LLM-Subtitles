@@ -1,7 +1,7 @@
 interface:
   display_name: "YouTube 字幕工作流"
-  short_description: "融合字幕、已有 OCR、听写与作者资料，生成高质量双语字幕"
-  default_prompt: "Use $youtube-subtitles to process a project under Subtitle Projects, fuse YouTube captions, existing OCR, local transcription, and author reference documents, and produce source-timed Simplified Chinese and bilingual SRT files without paid API calls."
+  short_description: "融合本地音视频、原稿和已有字幕，支持对照审阅、校时及授权烧录"
+  default_prompt: "Use $youtube-subtitles to create faithful, source-aligned subtitles from a local-media or YouTube project, compare translations before delivery, and burn approved subtitles only when requested, without paid API calls."
 
 policy:
   allow_implicit_invocation: true

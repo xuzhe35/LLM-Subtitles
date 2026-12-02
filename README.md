@@ -27,6 +27,61 @@ A powerful tool to automatically download, transcribe, and translate YouTube vid
 视频、下载音频、字幕成品、中间证据、参考原稿、虚拟环境、模型缓存、密钥和本机配置
 不纳入此次源码同步；历史上已跟踪的测试音频保持原状。
 
+## Codex Skill 安装与使用
+
+推荐克隆**完整仓库**，在 Codex 中打开仓库目录后使用。这个 Skill 会调用
+`codex_subtitles/`、`utils/`、`tools/` 和样式文件；单独复制 `SKILL.md`
+不能获得完整功能。项目内的 `.agents/skills/youtube-subtitles/` 已包含入口、
+参考说明、审稿工具及界面元数据。
+
+```bash
+git clone https://github.com/xuzhe35/LLM-Subtitles.git
+cd LLM-Subtitles
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m codex_subtitles doctor
+```
+
+字幕服务使用 Python 3.10+。Windows 对应解释器是 `.venv\Scripts\python.exe`。
+默认路线在当前 Codex 会话中翻译，使用本地工具处理字幕，**不需要配置 API Key，
+也不调用另行计费的翻译/转录 API**。下文传统 GUI/API 路线另行配置；不要为使用
+这个 Skill 而启动 `main.py` 或 `youtube_subtitle_trans.py`。
+
+在 Codex 中输入 `$youtube-subtitles` 并说明素材目录、目标语言和交付形式，例如：
+
+```text
+$youtube-subtitles 处理 Subtitle Projects/My Song。
+以本地 MP4 时间轴为准，结合对应 DOCX 校对并翻译。
+分别输出英语、简体中文字幕和本地对照审稿页，先不烧录。
+```
+
+审阅通过后，可以继续请求“使用定稿 SRT，中英文各烧录一版”。只有改变样式时，
+无需重新听写、翻译或校时；更换视频则先验证音轨/时间映射。没有 YouTube 链接时，
+可直接使用足够的本地音视频和原稿。该 Skill 复用已有 OCR，不运行新的硬字幕 OCR。
+
+Codex 会发现仓库内 `.agents/skills/` 的技能并自动检测更新；未出现时可重启 Codex。
+完整的发现路径与启用方法见 [OpenAI 官方技能说明](https://developers.openai.com/codex/skills/)。
+此仓库中的技能依赖仓库运行环境，建议保留为项目技能；全局安装也仍需完整 checkout，
+并从仓库目录运行其服务。不要只下载入口文件，也不要把不同版本的同名副本混用。
+
+按任务安装可选组件即可：
+
+- YouTube 获取：基础依赖包含 `yt-dlp`；已有本地素材可直接复用。
+- 音频处理：需要 FFmpeg/ffprobe。烧录还需要 FFmpeg 的 `subtitles`/libass 过滤器，
+  安装 libass 本身不会为旧 FFmpeg 增加过滤器。macOS 可使用 `ffmpeg-full`，
+  Linux/Windows 请选择包含 libass 的构建；以本机检测结果为准。
+- 本地听写/对齐：Apple Silicon 可选装 `stable-ts[mlx]`，按实际语言选择模型并
+  优先复用缓存；其他平台见 [本地 ASR 说明](.agents/skills/youtube-subtitles/references/local-asr.md)。
+  安装和模型下载按任务需要进行，默认不使用付费 API。
+- 离线对照审稿：Skill 内 `scripts/build_review.py` 只需 Python 标准库，引用原视频，
+  不复制或重新编码视频；示例见 [原稿与审稿说明](.agents/skills/youtube-subtitles/references/manuscript-review.md)。
+- 烧录样式：[中英双语默认预设](styles/bilingual-burn.default.json) 与
+  [Panjia 分语言预设](styles/panjia-separate-burn.compact.json) 分别适用，
+  使用方式和检查事项见 [视频交付说明](.agents/skills/youtube-subtitles/references/video-packaging.md)。
+  字体使用本机合法安装的字体文件，仓库不附带系统字体。
+
+以下 Features、API Keys、Configuration 和 GUI Usage 介绍传统应用路线。
+
 ## Features
 
 -   **YouTube Downloader**: Automatically extracts audio and metadata from YouTube links.

@@ -40,16 +40,12 @@ for package in ('stable-ts', 'mlx-whisper', 'mlx', 'yt-dlp'):
 PY
 ```
 
-Reuse a complete local model before downloading one. This workspace currently
-contains an English model at:
-
-`Subtitle Projects/Everything You See Is a Lie/work/audio-alignment/local-small-en/`
-
-It contains `config.json` and `weights.npz` (481306200 bytes; SHA-256
-`1bb29b030aca711a035f7a084a0eefac6251ecc2bdd356fa748858fbad082f5a`).
-Treat this as a discoverable cache location, not a required project dependency;
-verify it still exists and pass its resolved path. For another spoken language,
-use an appropriate multilingual model; `small.en` is English-only.
+Reuse a complete, compatible local model before downloading one. Discover model
+locations in the project's evidence/cache records and the local model cache;
+verify the files and record the actual model identity. Do not make a previous
+project's private path a dependency. Use a multilingual model for Thai/Pali or
+other non-English speech; `small.en` is English-only. The language of an English
+manuscript is not necessarily the spoken language.
 
 No install or download permission is needed merely to reuse installed components.
 If missing, explain the one-time local dependency/model download and obtain
@@ -101,7 +97,8 @@ assert len(data['segments']) == len(cue_texts)
 ```
 
 Build alignment text from the reviewed spoken-language source corresponding to
-each delivery cue. Never align Chinese translations directly to English audio.
+each delivery cue. Never align Chinese translations directly to English audio, or an English
+translation directly to Thai/Pali singing.
 Normalize spelled-out URLs or numbers only in alignment input when needed, while
 keeping delivery text locked. Save that normalization and the cue/source-ID map.
 
@@ -157,3 +154,43 @@ review/fallback decisions, start/end change statistics and any playback checks.
 Distinguish automated analysis and ASR spot checks from actual manual listening.
 Name exactly which project and outputs were calibrated; do not imply another
 video was calibrated merely because it shares a speaker or conversation.
+
+
+## Reusing subtitles on a replacement animation or edit
+
+When the soundtrack is the same, compare audio before restarting ASR or
+translation. Keep the original reviewed SRT unchanged and create a clearly
+named local-video derivative only if the new media requires different times.
+
+1. Hash/probe both media and extract comparable mono PCM with the same sample
+   rate. Preserve the mapping from each PCM sample zero to its media clock;
+   FFmpeg extraction can normalize a nonzero audio start. Record stream start
+   times, trims and resampling choices.
+2. Select several distinctive, non-silent windows spread across the beginning,
+   middle and end, avoiding repeated refrains where possible. A useful coarse
+   start is 8 kHz audio, 10–12 second windows and a bounded lag search.
+3. Estimate lag with zero-mean normalized waveform cross-correlation. For a
+   window `x` and candidate `y`, compare `dot(x-mean(x), y-mean(y))` divided by
+   their energy norms. Use sliding-window means/energies for the candidate;
+   zero-energy windows are unusable. Work on copies so mean subtraction does
+   not mutate cached audio through NumPy views. Record the sign convention:
+   `offset = new_media_time - old_media_time`; add this to old timestamps.
+4. Check peak strength, ambiguity and residuals across anchors. Repeated music
+   can yield a convincing wrong peak. Correlation is evidence of matching audio,
+   not proof of wording or a universal confidence threshold. Inspect disagreement
+   regions and listen where needed; don't infer lag from duration difference.
+5. If offsets agree, use the verified constant mapping. If offsets change at a
+   cut or by a video frame, find the change region and refine there, optionally
+   using shorter windows near each cue. Do not force a constant shift across
+   edits or interpolate across missing audio. A cue crossing a cut needs direct
+   review; a midpoint lag alone cannot determine both its boundaries.
+6. Apply the reviewed mapping in integer milliseconds to *time rows only*.
+   Confirm identical non-time bytes, cue order/count, no overlaps/out-of-bounds,
+   and equal corresponding English/Chinese times. If no change is needed, reuse
+   the original SRT rather than manufacture a redundant retimed version.
+
+Save sample/clock mappings, anchor times, lags, correlation/ambiguity diagnostics,
+manual overrides, exact media hashes and the resulting text-lock checks. A
+matching sample payload does not prove matching stream placement; compare the
+encoded output's audio/video clocks as described in
+[video-packaging.md](video-packaging.md).

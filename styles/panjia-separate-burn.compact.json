@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "name": "panjia-separate-compact-lower",
+  "scope": "Songs of Panjia; separate English-only and Simplified-Chinese-only projection burns",
+  "languages_rendered_together": false,
+  "max_rendered_lines": 2,
+  "one_phrase_at_a_time": true,
+  "styles": {
+    "en": {
+      "font": "Helvetica Neue",
+      "font_size": 28,
+      "bottom_margin_ass": 36,
+      "side_margin_ass": 42,
+      "box_opacity": 0.5,
+      "box_padding": 1.5,
+      "outline_width": 0.6,
+      "style": "FontName=Helvetica Neue,FontSize=28,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,Outline=0.6,Bold=0,Italic=0,Spacing=0,Alignment=2,MarginV=36,MarginL=42,MarginR=42,BorderStyle=4,BackColour=&H80000000,Shadow=1.5"
+    },
+    "zh-Hans": {
+      "font": "PingFang SC",
+      "font_size": 33,
+      "bottom_margin_ass": 36,
+      "side_margin_ass": 42,
+      "box_opacity": 0.5,
+      "box_padding": 1.5,
+      "outline_width": 0.6,
+      "style": "FontName=PingFang SC,FontSize=33,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,Outline=0.6,Bold=0,Italic=0,Spacing=0,Alignment=2,MarginV=36,MarginL=42,MarginR=42,BorderStyle=4,BackColour=&H80000000,Shadow=1.5"
+    }
+  },
+  "background": {
+    "rgb": "#000000",
+    "opacity": 0.5,
+    "padding_ass": 1.5,
+    "border_style": 4,
+    "scope": "one continuous rectangle per cue"
+  },
+  "note": "Project-scoped latest compact/lower revision. Logical ASS units, not pixels. Preserve approved text and timestamps. This is not the global bilingual preset and does not authorize a full encode. Generic packaging CLI does not consume this JSON directly; styles include explicit libass force_style strings."
+}
